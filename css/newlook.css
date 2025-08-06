@@ -1,0 +1,45 @@
+
+
+body {
+  background-color: #0D3B66;
+}
+
+header {
+  background-color: #F4D35E;
+}
+
+#header-logo-all-letter {
+  color: purple;
+}
+
+#header-logo-ages-letter {
+  color: cyan;
+}
+
+#header-logo-engineering-letter {
+  color: orange;
+}
+
+#header-title {
+  font-family: Arial;
+}
+
+.menu-button {
+  background-color: #F4D35E;
+}
+
+.menu-button:hover {
+  background-color: #E6C354;
+}
+
+main {
+  background-color: #f4D35E;
+}
+
+article > p {
+  background-color: #FAF0CA;
+}
+
+footer {
+  background-color: #f4D35E;
+}

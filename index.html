@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<!--
+ 
+Project:  Project5
+Name: Nathan Harris
+Submitted: 8/05/2025
+
+It was a nice change of pace to focus some more on javascript and is 
+definitely the most exciting part of web design. It's always a tricky
+part in any coding but I felt like I shot myself with edge cases when
+implementing certain features. I thought I would add an additional
+challenge of creating a checkbox answer with a textbox answer as an
+'other' field which worked fine but when it came to validation with
+the current structure of checking textbox vs checkbox that made it
+difficult such as what happens if the other field is checked with
+nothing in the field (an error should appear for information to
+be input) but then unchecked (well regardless of the textbox content
+it shouldn't be required anymore) or other small cases that required
+extra checks. It was a good experience overall and I'm happy how it
+turned out although it needs more tweaks for responsiveness.
+
+Changes in this Document:
+-The addition and strucutre of the form itself and it's layout.
+-An error message and success message for the form fields or field itself.
+-A user profile button to access the form.
+-Script placement to defer javascript with new scripts.
+
+-->   
+
+<html lang=en>
+  <head>
+    <title>All Ages Engineering Home</title>
+    <meta charset="UTF-8">
+    <meta content="width=device=width, initial-scale=1" name="viewport">
+    <link rel="stylesheet", href="./css/main.css">
+  </head>
+
+  <body>
+
+    <div class="layout-main" id="layout-page">
+
+      <header>
+        <div id="header-logo"> 
+          <div id="header-logo-all-letter"> 
+            A
+          </div>
+          <div id="header-logo-ages-letter"> 
+            A
+          </div>
+          <div id="header-logo-engineering-letter"> 
+            E
+          </div>
+        </div>
+
+        <div id="header-title">
+          All Ages Engineering
+        </div>
+
+        <button type="button" class="header-but" id="style-toggle-but">
+          &#x1F3A8
+        </button>
+
+        <button type="button" class="header-but" id="logform-but">
+          &#x1F464
+        </button>
+
+        <button type="button" class="header-but" id="menu-toggle-mobile-but">
+          O
+        </button>
+      </header>
+
+      <nav id="menu-sect">
+        <ul>
+          <li><button type="button" class="menu-button" id="menu-but-home">Home</button></li>
+          <li><button type="button" class="menu-button" id="menu-but-doc-pro">Documented Projects</button></li>
+          <li><button type="button" class="menu-button" id="menu-but-about-me">About Me</button></li>
+        </ul>
+      </nav>
+
+      <main>
+        
+        <section id="sec-home">
+          <h1>Home</h1>
+          <article>
+            <h2>Knowledge for All</h2>
+            <p>
+              Bright LEDS, gold traces, blaring sounds, and all sorts of
+              trinkets sparked my curiosity about electronics and computers.
+              At the age of 12, my Dad bought me a soldering iron along with
+              some Velleman kits. I loved looking at the capacitors, switches,
+              and chips that would put together a spinning LED wheel or radio
+              but, I didn't know what these components were and less so how
+              they are related in the design. I quickly found the internet 
+              frustrating as many sources involved higher level math or used
+              language that was difficult to follow. I eventually went into 
+              college for electrical and computer engineering which I discovered
+              many powerful tools to accomplish building and understanding 
+              electronics. I often felt somewhat disappointed as a good portion
+              of the material could be taught middle students but there seems
+              to be a lack of attention towards a younger audience. It is my
+              goal to engagingly explain and demonstrate topics involving 
+              engineering and mathematics to a young audience who might want to 
+              take the next step. 
+            </p>
+            <figure>
+              <img src="./img/profile_pic.png">
+              <figcaption>Fig.1 - Nathan Harris, an inspiring math and engineering educator</figure>
+            </figure>
+            <p>
+              Our journey we include talking about how digital design works 
+              which can found in almost every electronic from vending machines
+              to RC cars. We'll learn the basic components found in electronics
+              and what their roles often are in circuits. We'll take a look at
+              what embedded computers are and how to program them and use them
+              to create interesting projects. Of course, this is only a small
+              list of the things we'll discuss among some of the prerequisite
+              material to help our understanding. Lastly, I would like to 
+              use this site to document my experiences in the education system
+              and how learning about complicated topics can be more engaging
+              for students who struggle to with mathematics or the sciences.
+              One of my favorite projects that made computer engineering
+              special to me was at BYU during the junior core where we created
+              the logic and "guts" of a laser tag system. Here's a video 
+              demonstrating our final product (it's a little goofy).
+            </p>
+            <iframe src="https://www.youtube.com/embed/ASFFH6jUrGM?si=I3NypJMe0eN9VeHm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </article>
+        </section>
+
+        <section id="sec-about-me">
+          <h1>About Me</h1>
+          <article>
+            <h2>TLDR</h2>
+            <p>
+            I am inspiring computer engineer and math/computer teacher.
+            I went to Brigham Young University and got my bachelors in
+            electrical engineering then pursed a masters in computer
+            engineering. I researched radiation effects but I found it
+            to be a dull field and was far more interested interacting
+            with students as a teaching assistant; so much that I decided to i
+            focus on teaching as a primary career. I am currently studying at
+            the Utah Valley University for both my bachelors in math education
+            and computer science. I genuinely believe that anybody can learn
+            about math and computers but it requires approaching the student
+            at their level and familiarity. I still absolutely love working on 
+            software and hardware projects and the process involved that my 
+            end goal is to make a compromise between both computer/software 
+            engineering and teaching.
+            </p>
+            <h2>Public School Experience</h2>
+            <p>
+            Looking back at my interests growing up, I would have never 
+            guessed that math would be one of my favorite subjects. I always
+            knew that computers would be a close part of my life and the one
+            day of computer key was definitely the highlight. There were
+            always questions, "How does the computer display images? How
+            does the know computer update the mouse as I move it?", however,
+            the answer was always the same "1's and 0's".
+            </p>
+            <p>
+            I can't fault people for using the answer and it's not incorrect
+            per say but it's much like asking "How do animals and people live?"
+            then answering with "Food, water, oxygen" or "how does a car move?"
+            to be responded with "gasoline". So, for the majority of my life,
+            computers and electronics always seemed like one of those 
+            magical mysterious devices. And while I learned how to navigate 
+            and explore things on the computer (which was somewhat limited
+            to dial up (I still shutter to this day thinking of waiting an 
+            hour to watch a Youtube video) that there was some intuition.
+            </p>
+            <p>
+            When I got to High School, I was somewhat aiming to go into 
+            History or English. Up to this point, I had barely scraped
+            by passing my math classes. I always was so frustrated with 
+            seeing letters and numbers together or having to perform tedious
+            calculations. That all changed when my school advisor 
+            recommended to drop to a lower math course which was suited for
+            students who did poorly in Algebra. I was embarrassed and prideful
+            that I ignored my counselor and took precalculus.
+            </p>
+            <p>
+            The first day was review about recognizing patterns and relating
+            them to basic functions. I looked around as students breezed 
+            through the problems; I on the other hand, was completely frozen
+            trying not to sound stupid. I thought that it was hopeless to even
+            try when my precalculus teacher came up and gave a little pep 
+            talk. He highlighted failures from past figures such as Lincoln,
+            or Edison; He encouraged as to embrace our shortcomings
+            and promised that it was possible to do well in the class. It
+            was that small talk that provided some for of hope and to push
+            forward.
+            </p>
+            <p>
+            Despite the pep talk, my teachers lectures were excellent. They
+            were presented with excitement, a focus on trial and error, and
+            a sincere care for each students success. Things started making
+            sense, variables, functions, these separate foreign ideas started
+            to connect in fascinating ways. Half way through the year, I 
+            decided that I wanted to continue and do Calculus (which was 
+            required and I took it as an elective if I recall). I absolutely
+            loved calculus and I was eager to learn more.
+            </p>
+            <h3>Electronics and College</h3>
+            <p>
+            I've already mentioned some of this in the home page
+            so I'll be brief but, I started getting into electronics
+            around middle school and high school when I learned that
+            it was possible to repair a Guitar Hero drum set. My Dad would
+            provide my electronic kits to solder and loved the process of
+            making something interesting out of little components. Flashing
+            lights, radio, synthesizer, the Velleman kits always had something
+            cool but, I didn't understand why they worked. I would try to do
+            my own projects with an Arduino and other discrete components with
+            little satisfaction. Looking towards the internet often made
+            the problem worse with no seemingly good starting point. It was
+            awful to have access to all kinds of interesting devices with no
+            direction or guidance.
+            </p>
+            <p>
+            Eventually, I had the opportunity to study at BYU and I figured
+            I'd go into electrical engineering because it involved math and
+            I liked electronics. I recall initially really struggling with
+            an introduction to digital design and thinking "thank goodness
+            I'm not going into computer engineering". However, the saving
+            grace of the class was the labs that involved programming designs
+            to an FPGA such as timer and a pong game. The electrical 
+            engineering labs mostly involved running simulations or 
+            replicating certain phenomena found in circuits. My Junior year 
+            came and so did COVID-19.             
+            </p>
+            <p>
+            BYU made the awful (and quite frankly stupid) decision to support 
+            a hybrid of in-person and online access to classes where students 
+            would take turns coming into class. This basically translated into 
+            professors ignoring the online students. Furthermore, if you were
+            so much as near someone who tested positive for COVID-19 within 
+            the last two weeks then they would require the student to stay 
+            home (at this time tests were very difficult to come by and unless
+            you had major symptoms, you couldn't find anywhere to get tested). 
+            To make matters worse, the electrical engineering labs were all in
+            person (even though most of it was simulation). I just so happened
+            to be in contact with someone who had symptoms and tested positive
+            for COVID-19. Although I did not have any symptoms, I was required
+            to stay home for a month which also meant missing electrical 
+            engineering labs.
+            </p>
+            <p>
+            I highlight the electrical engineering labs and class because
+            the one computer engineering class required as a junior was
+            embedded systems. This class was different then the electrical
+            engineering classes because both lectures and labs were purely 
+            held remote. The labs were possible by "running" and "programming"
+            a emulator of the embedded board. The labs were also interesting
+            that involved creating a simon says and whack a mole. That class
+            convinced me to go into computer engineering. Near the end, the
+            professor of the class offered research opportunities and I got
+            into doing research on radiation effects. The connection with the
+            professor lead me to TA the embedded Linux class where I 
+            absolutely fell in love with computer engineering.
+            </p>
+            <p>
+            Now I want to give those interested in learning the magic behind
+            electronics and those who are struggling to get through math a
+            clear path on their level in which they can understand so that 
+            they can pursue their career in electronics or accomplish doing 
+            well in a class.
+            </p>
+          </article>
+        </section>
+
+        <section id="sec-doc-pro">
+          <h1>Documented Projects</h1>
+          <article>
+            <h2>School Projects</h2>
+            <p>
+            The best part about college classes in computer engineering and 
+            computer science are the labs or projects. When properly designed
+            and administrated, they give the student an opportunity to actively
+            apply material from class rather than just passively receiving 
+            information through lectures or demonstrations. Additionally, many
+            computer engineering labs involve creating something interesting 
+            in such a way that the final product makes the learning more
+            valuable. 
+            </p>
+            <p>
+            Here I will provide a summary of some of the labs I had the 
+            opportunity to participate from computer engineering, computer
+            science, electrical engineering classes. I'll also provide a 
+            link to another page giving further detail on the lab, what 
+            I learned or thought was most important, what I liked, disliked, 
+            and how the lab could be improved.
+            </p>
+            <h3>Space Invaders</h3>
+            <p>
+            My all time favorite lab/project was creating a Space Invaders
+            clone on an embedded system (Pynq Z2) running Linux. The class
+            involved interacting with the Kernel and understanding the 
+            fundamentals about character devices and their drivers. The class
+            emphasized C design and implementation principles, understanding
+            communication with I/O through memory mapped registers, 
+            interrupts and their handling, and even hardware design through
+            System Verilog on the embedded FPGA.
+            </p>
+          </article>
+        </section>
+
+        <section id="sec-logform">
+          <div class="form-success" id="home-form-success">
+            The form was successfully submitted! Let's get ready to learn!
+          </div>
+          <form action="https://wp.zybooks.com/form-viewer.php" method="GET" id="home-form">
+
+            <div class="form-survey-layout">
+
+            <h1>Learner Enrollement</h1>
+              <p>
+                Get started on your path to understanding computers, 
+                electronics, and mathematics! Creation is completely free and
+                your data is kept private. Signing up helps you keep track of
+                what material you have learned, what material is suggested, 
+                and assignments or projects that you are capable of 
+                completing.
+              </p>
+
+              <h2>Personal Information</h2>
+              <ul class="form-list" id="form-list-personal">
+                <li class="form-entity-item" id="home-form-entity-firstname">
+                  <label for="home-form-first-name">First Name</label>
+                  <input type="text" name="home-form-first-name" id="home-form-first-name">
+                  <div class="form-entity-error-msg"></div>
+                </li>
+                <li class="form-entity-item" id="home-form-entity-lastname">
+                  <label for="home-form-last-name">Last Name</label>
+                  <input type="text" name="home-form-last-name" id="home-form-last-name">
+                  <div class="form-entity-error-msg"></div>
+                </li>
+              </ul>
+
+              <h2>Address Information</h2>
+              <ul class="form-list" id="form-list-address">
+                <li class="form-entity-item" id="home-form-entity-staddr">
+                  <label for="home-form-staddr">Street Address</label>
+                  <input type="text" name="home-form-staddr" id="home-form-staddr">
+                  <div class="form-entity-error-msg"></div>
+                </li>
+                <li class="form-entity-item" id="home-form-entity-city">
+                  <label for="home-form-city">City</label>
+                  <input type="text" name="home-form-city" id="home-form-city">
+                  <div class="form-entity-error-msg"></div>
+                </li>
+                <li class="form-entity-item" id="home-form-entity-state">
+                  <label for="home-form-state">State</label>
+                  <input type="text" name="home-form-state" id="home-form-state">
+                  <div class="form-entity-error-msg"></div>
+                </li>
+                <li class="form-entity-item" id="home-form-entity-zipcode">
+                  <label for="home-form-zipcode">Zipcode</label>
+                  <input type="text" name="home-form-zipcode" id="home-form-zipcode">
+                  <div class="form-entity-error-msg"></div>
+                </li>
+              </ul>
+              
+              <h2>Contact Information</h2>
+              <ul class="form-list">
+                <li class="form-entity-item" id="home-form-entity-phonenum">
+                  <label for="home-form-phonenum">Phone Number</label>
+                  <input type="text" name="home-form-phonenum" id="home-form-phonenum">
+                  <div class="form-entity-error-msg"></div>
+                </li>
+                <li class="form-entity-item" id="home-form-entity-email">
+                  <label for="home-form-email">Email</label>
+                  <input type="text" name="home-form-email" id="home-form-email">
+                  <div class="form-entity-error-msg"></div>
+                </li>
+              </ul>
+              
+              <h2>Survey</h2>
+              <ul class="form-list">
+                <li>
+                  <ul class="form-checkbox-list">
+                    <li><label type="text">How do you hear about us?</label></li>
+
+                  <li class="form-entity-checkbox" id="home-form-entity-qheardgoogle">
+                    <label for="home-form-qheardgoogle">Google Search</label>
+                    <input type="checkbox" name="home-form-findus" id="home-form-qheardgoogle">
+                  </li>
+
+                  <li class="form-entity-checkbox" id="home-form-entity-qheardyoutube">
+                    <label for="home-form-qheardyoutube">YouTube</label>
+                    <input type="checkbox" name="home-form-findus" id="home-form-qheardyoutube">
+                  </li>
+
+                  <li class="form-entity-checkbox" id="home-form-entity-qheardfriend">
+                    <label for="home-form-qheardfriend">Friend</label>
+                    <input type="checkbox" name="home-form-findus" id="home-form-qheardfriend">
+                  </li>
+
+                  <li class="form-entity-checkbox" id="home-form-entity-qheardwebad">
+                    <label for="home-form-qheardwebad">Website Ad</label>
+                    <input type="checkbox" name="home-form-findus" id="home-form-qheardwebad">
+                  </li>
+
+                  <li class="form-entity-checkbox" id="home-form-entity-qheardother">
+                    <label for="home-form-qheardother"><input type="text" name="home-form-other-checkbox" id="home-form-other-checkbox" placeholder="Other, write it here!"></label>
+                    <input type="checkbox" name="home-form-findus" id="home-form-qheardother">
+                    <div class="form-entity-error-msg"></div>
+                  </li>
+
+                  </ul>
+                </li>
+
+                <li class="form-entity-item" id="home-form-entity-qwhattolearn">
+                  <label for="home-form-qwhattolearn">What are you interested in learning?</label>
+                  <textarea name="home-form-qwhattolearn" id="home-form-qwhattolearn" rows="5"></textarea>
+                </li>
+              </ul>
+
+              <button type="submit" id="home-form-but-submit">Submit</button>
+            </div>
+          </form>
+
+        </section>
+      </main>
+
+      <footer>
+        <a href="mailto:embeddedteaching@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/embeddedteaching">LinkedIn</a>
+        <a href="https://github.com/embeddedteaching">GitHub</a>
+      </footer>
+
+    </div>
+
+    <script defer src="./js/validation.js"></script>
+    <script defer src="./js/page.js"></script>
+    <script defer src="./js/main.js"></script>
+  </body>
+</html>
